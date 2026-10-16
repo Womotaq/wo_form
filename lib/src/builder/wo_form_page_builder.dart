@@ -43,7 +43,10 @@ class _WoFormStandardBody extends StatelessWidget {
                   woFormTheme?.headerBuilder ??
                   FormHeader.new)
               .call(
-                WoFormHeaderData(labelText: uiSettings.titleText),
+                WoFormHeaderData(
+                  labelText: uiSettings.titleText,
+                  helperText: uiSettings.subtitleText,
+                ),
               ),
         Flexible(
           flex:
@@ -178,6 +181,7 @@ class _WoFormMultistepBody extends StatelessWidget {
             builder: (context) {
               final headerData = WoFormHeaderData(
                 labelText: uiSettings.titleText,
+                helperText: uiSettings.subtitleText,
               );
 
               return (uiSettings.headerBuilder ??

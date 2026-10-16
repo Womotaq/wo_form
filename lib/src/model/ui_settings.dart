@@ -1039,6 +1039,7 @@ abstract class WoFormUiSettings with _$WoFormUiSettings {
   const factory WoFormUiSettings({
     @Default('') String titleText,
     @Default(WoFormTitlePosition.header) WoFormTitlePosition titlePosition,
+    String? subtitleText,
     @notSerializable HeaderBuilderDef? headerBuilder,
 
     /// If this is set and returns null, there won't be a quit button.
