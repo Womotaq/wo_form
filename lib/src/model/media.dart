@@ -80,7 +80,7 @@ sealed class Media with _$Media {
 
   Future<Uint8List> get bytes => switch (this) {
     MediaFile(:final file) => file.readAsBytes(),
-    MediaUrl(uri: final uri) =>
+    MediaUrl(:final uri) =>
       http.get(uri).then((response) => response.bodyBytes),
   };
 
@@ -92,18 +92,16 @@ sealed class Media with _$Media {
   /// The length of this media, in bytes.
   Future<int> get lengthInBytes => switch (this) {
     MediaFile(:final file) => file.length(),
-    MediaUrl(uri: final uri) =>
+    MediaUrl(:final uri) =>
       http.get(uri).then((response) => response.bodyBytes.lengthInBytes),
   };
 
   Future<String?> get mimeType async => switch (this) {
     MediaFile(:final file) => file.mimeType,
-    MediaUrl(uri: final uri) => http.get(uri).then(
-      (response) {
-        if (response.statusCode != 200) return null;
-        return response.headers['content-type'];
-      },
-    ),
+    MediaUrl(:final uri) => http.get(uri).then((response) {
+      if (response.statusCode != 200) return null;
+      return response.headers['content-type'];
+    }),
   };
 
   Future<bool> get isVideo async {
@@ -169,8 +167,7 @@ class MediaFile extends Media with _$MediaFile {
 enum MediaType {
   imageOrVideo,
   image,
-  video
-  ;
+  video;
 
   bool get includeImages => switch (this) {
     imageOrVideo || image => true,

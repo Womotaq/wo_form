@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wo_form/src/builder/default_widget/date_time_selector.dart';
 import 'package:wo_form/src/builder/default_widget/duration_selector.dart';
 import 'package:wo_form/src/builder/default_widget/flex_field.dart';

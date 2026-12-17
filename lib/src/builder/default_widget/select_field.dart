@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover/popover.dart';
 import 'package:wo_form/src/builder/default_widget/flex_field.dart';
 import 'package:wo_form/wo_form.dart';
@@ -77,11 +77,9 @@ class SelectField<T> extends StatelessWidget {
             initialQuery: context.read<WoFormValuesCubit>().state.queryOf(
               selectInputPath: data.path,
             ),
-            onQueryChanged: (query) =>
-                context.read<WoFormValuesCubit>().onValueChanged(
-                  path: '${data.path}-query',
-                  value: query,
-                ),
+            onQueryChanged: (query) => context
+                .read<WoFormValuesCubit>()
+                .onValueChanged(path: '${data.path}-query', value: query),
             searchScreenBuilder: uiSettings?.searchScreenBuilder,
             searchInputUiSettings: data.input.uiSettings?.searchInputUiSettings,
             openSearchScreen: uiSettings?.openChildren,
@@ -147,11 +145,9 @@ class SelectField<T> extends StatelessWidget {
                   initialQuery: context.read<WoFormValuesCubit>().state.queryOf(
                     selectInputPath: data.path,
                   ),
-                  onQueryChanged: (query) =>
-                      context.read<WoFormValuesCubit>().onValueChanged(
-                        path: '${data.path}-query',
-                        value: query,
-                      ),
+                  onQueryChanged: (query) => context
+                      .read<WoFormValuesCubit>()
+                      .onValueChanged(path: '${data.path}-query', value: query),
                   searchScreenBuilder: uiSettings?.searchScreenBuilder,
                   searchInputUiSettings:
                       data.input.uiSettings?.searchInputUiSettings,
@@ -264,11 +260,9 @@ class _AlwaysVisibleSelectField<T> extends StatelessWidget {
             initialQuery: context.read<WoFormValuesCubit>().state.queryOf(
               selectInputPath: data.path,
             ),
-            onQueryChanged: (query) =>
-                context.read<WoFormValuesCubit>().onValueChanged(
-                  path: '${data.path}-query',
-                  value: query,
-                ),
+            onQueryChanged: (query) => context
+                .read<WoFormValuesCubit>()
+                .onValueChanged(path: '${data.path}-query', value: query),
             builder: layout,
           );
   }
@@ -282,10 +276,7 @@ class _AlwaysVisibleSelectField<T> extends StatelessWidget {
       header,
       if (queryController != null)
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 4,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: StringField(
             uiSettings:
                 data.input.uiSettings?.searchInputUiSettings?.merge(
@@ -355,19 +346,13 @@ class _AlwaysVisibleSelectField<T> extends StatelessWidget {
     title:
         data.input.uiSettings?.valueBuilder?.call(value) ??
         Text(value.toString()),
-    subtitle: data.input.uiSettings?.helpValueBuilder?.call(
-      value,
-    ),
+    subtitle: data.input.uiSettings?.helpValueBuilder?.call(value),
     controlAffinity: ListTileControlAffinity.leading,
   );
 }
 
 class _MultipleSelectChip extends StatelessWidget {
-  const _MultipleSelectChip({
-    required this.label,
-    this.onDeleted,
-    this.helper,
-  });
+  const _MultipleSelectChip({required this.label, this.onDeleted, this.helper});
 
   final Widget label;
   final VoidCallback? onDeleted;
@@ -386,11 +371,11 @@ class _MultipleSelectChip extends StatelessWidget {
           ? null
           : () => showPopover(
               context: context,
-              backgroundColor: Theme.of(context).colorScheme.surfaceBright,
-              bodyBuilder: (popoverContext) => Padding(
-                padding: const EdgeInsets.all(16),
-                child: helper,
+              style: PopoverStyle(
+                backgroundColor: Theme.of(context).colorScheme.surfaceBright,
               ),
+              bodyBuilder: (popoverContext) =>
+                  Padding(padding: const EdgeInsets.all(16), child: helper),
             ),
     );
   }

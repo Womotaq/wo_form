@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TextInputTypeConverter extends JsonConverter<TextInputType?, String?> {
   const TextInputTypeConverter();

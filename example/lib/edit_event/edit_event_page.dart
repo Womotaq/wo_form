@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wo_form/wo_form.dart';
 import 'package:wo_form_example/edit_event/event.dart';
 import 'package:wo_form_example/edit_event/events_page.dart';

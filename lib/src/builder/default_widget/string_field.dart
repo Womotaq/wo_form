@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:wo_form/src/builder/default_widget/flex_field.dart';
 import 'package:wo_form/wo_form.dart';
@@ -162,9 +162,7 @@ class _StringFieldState<T> extends State<StringField<T>> {
         FieldElementLocation.outside;
 
     final inputDecoration = collapsed
-        ? InputDecoration.collapsed(
-            hintText: uiSettings?.hintText,
-          )
+        ? InputDecoration.collapsed(hintText: uiSettings?.hintText)
         : InputDecoration(
             floatingLabelBehavior: (uiSettings?.maxLines ?? 0) > 1
                 ? FloatingLabelBehavior.always
@@ -210,10 +208,7 @@ class _StringFieldState<T> extends State<StringField<T>> {
                 ? null
                 : (uiSettings?.counterBuilder ??
                           woFormTheme?.stringFieldCounterBuilder)
-                      ?.call(
-                        (widget.text ?? '').length,
-                        widget.maxLength!,
-                      ),
+                      ?.call((widget.text ?? '').length, widget.maxLength!),
             counterText: widget.maxLength == null
                 ? null
                 : '${(widget.text ?? '').length}/${widget.maxLength}',
@@ -313,7 +308,8 @@ class _StringFieldState<T> extends State<StringField<T>> {
             onChanged: widget.onValueChanged == null
                 ? null
                 : (number) => widget.onValueChanged!(
-                    '+${number.countryCode} ${number.formatNsn()}',
+                    '+${number.countryCode} '
+                    '${number.format(format: PhoneNumberFormat.national)}',
                   ),
             onSubmitted:
                 (uiSettings?.submitFormOnFieldSubmitted ??

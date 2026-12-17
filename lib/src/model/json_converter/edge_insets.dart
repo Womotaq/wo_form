@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wo_form/src/utils/extensions.dart';
 
 class EdgeInsetsNullableConverter extends JsonConverter<EdgeInsets?, Json?> {
