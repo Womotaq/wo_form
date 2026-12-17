@@ -166,10 +166,7 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
     }
   }
 
-  Future<Object?> _exportValue(
-    dynamic value,
-    BuildContext context,
-  ) async {
+  Future<Object?> _exportValue(dynamic value, BuildContext context) async {
     switch (this) {
       case BooleanInput():
         return value as bool?;
@@ -186,7 +183,7 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
         final medias = value as List<Media>?;
         if (medias == null) return null;
         final mediasService = context.read<MediaService>();
-        return Future.wait(
+        return await Future.wait(
           medias
               .map(
                 (media) => media.uploaded(
@@ -198,7 +195,7 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
         );
       case NumInput():
         return value as num?;
-      case SelectInput(maxCount: final maxCount, toJsonT: final toJsonT):
+      case SelectInput(:final maxCount, :final toJsonT):
         final selectedValues = value as List<T>?;
         if (selectedValues == null) return null;
 
@@ -218,16 +215,10 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
 
   WoFormInputError? getError(dynamic value, {required String parentPath}) {
     switch (this) {
-      case BooleanInput(
-        :final isRequired,
-        :final getCustomError,
-      ):
+      case BooleanInput(:final isRequired, :final getCustomError):
         value as bool?;
 
-        final customError = getCustomError?.call(
-          value,
-          '$parentPath/$id',
-        );
+        final customError = getCustomError?.call(value, '$parentPath/$id');
         if (customError != null) return customError;
 
         return isRequired && value != true
@@ -242,10 +233,7 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
       ):
         value as DateTime?;
 
-        final customError = getCustomError?.call(
-          value,
-          '$parentPath/$id',
-        );
+        final customError = getCustomError?.call(value, '$parentPath/$id');
         if (customError != null) return customError;
 
         if (value == null) {
@@ -277,10 +265,7 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
       ):
         value as Duration?;
 
-        final customError = getCustomError?.call(
-          value,
-          '$parentPath/$id',
-        );
+        final customError = getCustomError?.call(value, '$parentPath/$id');
         if (customError != null) return customError;
 
         if (value == null) {
@@ -325,10 +310,7 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
       ):
         value as num?;
 
-        final customError = getCustomError?.call(
-          value,
-          '$parentPath/$id',
-        );
+        final customError = getCustomError?.call(value, '$parentPath/$id');
         if (customError != null) return customError;
 
         if (value == null) {
@@ -347,11 +329,11 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
         return null;
 
       case SelectInput(
-        availibleValues: final availibleValues,
-        idsOfAvailibleValues: final idsOfAvailibleValues,
-        minCount: final minCount,
-        maxCount: final maxCount,
-        getCustomError: final getCustomError,
+        :final availibleValues,
+        :final idsOfAvailibleValues,
+        :final minCount,
+        :final maxCount,
+        :final getCustomError,
       ):
         return _listValidator<T>(
           inputId: id,
@@ -373,10 +355,7 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
       ):
         value as String?;
 
-        final customError = getCustomError?.call(
-          value,
-          '$parentPath/$id',
-        );
+        final customError = getCustomError?.call(value, '$parentPath/$id');
         if (customError != null) return customError;
 
         if (value == null || value.isEmpty) {
@@ -425,7 +404,7 @@ sealed class WoFormInput<T extends Object?> extends WoFormNode<T>
         return {'$parentPath/$id': initialValue};
       case StringInput(:final initialValue):
         return {'$parentPath/$id': initialValue};
-      case SelectInput(initialValues: final initialValues):
+      case SelectInput(:final initialValues):
         return {'$parentPath/$id': initialValues};
     }
   }
@@ -645,18 +624,14 @@ Object? _defaultToJsonT<T>(T value) {
 
 @freezed
 sealed class WoFormInputError with _$WoFormInputError implements Exception {
-  const factory WoFormInputError.empty({
-    required String path,
-  }) = EmptyInputError;
-  const factory WoFormInputError.invalid({
-    required String path,
-  }) = InvalidInputError;
-  const factory WoFormInputError.maxBound({
-    required String path,
-  }) = MaxBoundInputError;
-  const factory WoFormInputError.minBound({
-    required String path,
-  }) = MinBoundInputError;
+  const factory WoFormInputError.empty({required String path}) =
+      EmptyInputError;
+  const factory WoFormInputError.invalid({required String path}) =
+      InvalidInputError;
+  const factory WoFormInputError.maxBound({required String path}) =
+      MaxBoundInputError;
+  const factory WoFormInputError.minBound({required String path}) =
+      MinBoundInputError;
   const factory WoFormInputError.custom({
     required String path,
     required String message,
@@ -664,15 +639,9 @@ sealed class WoFormInputError with _$WoFormInputError implements Exception {
 }
 
 typedef GetCustomErrorDef<T> =
-    WoFormInputError? Function(
-      T? value,
-      String path,
-    );
+    WoFormInputError? Function(T? value, String path);
 typedef GetCustomErrorForListDef<T> =
-    WoFormInputError? Function(
-      List<T> value,
-      String path,
-    );
+    WoFormInputError? Function(List<T> value, String path);
 typedef OnEditMediaDef =
     Future<void> Function(
       BuildContext context,

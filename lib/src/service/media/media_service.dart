@@ -1,7 +1,7 @@
 import 'dart:math' hide log;
 
-import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart';
 import 'package:wo_form/wo_form.dart';
 
@@ -119,7 +119,7 @@ abstract class MediaService {
   }) async {
     switch (importMethod) {
       case MediaImportMethodCustom(:final id):
-        return customImport(
+        return await customImport(
           methodId: id,
           limit: limit,
           importSettings: importSettings,
@@ -127,16 +127,13 @@ abstract class MediaService {
       case MediaImportMethodUrl():
         final media = await enterMediaUrl();
         return media == null ? [] : [media];
-      case MediaImportMethodPickMedias(
-        :final source,
-        :final type,
-      ):
+      case MediaImportMethodPickMedias(:final source, :final type):
         final granted = await switch (source) {
           ImageSource.camera => permissionService.requireCamera(),
 
           // The ImagePicker package doesn't need the photos permission
           // since the app will only have access to the selected photos.
-          ImageSource.gallery => Future.value(true),
+          ImageSource.gallery => Future.syncValue(true),
         };
         if (!granted) return [];
 
@@ -211,7 +208,7 @@ abstract class MediaService {
   }) async {
     final selectedImportMethod = await selectImportMethod(importSettings);
     if (selectedImportMethod == null) return [];
-    return _importMedias(
+    return await _importMedias(
       limit: limit,
       importSettings: importSettings,
       importMethod: selectedImportMethod,

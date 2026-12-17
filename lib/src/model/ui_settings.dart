@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wo_form/src/_export.dart';
 import 'package:wo_form/src/model/json_converter/edge_insets.dart';
 import 'package:wo_form/src/utils/extensions.dart';
@@ -1039,6 +1039,7 @@ abstract class WoFormUiSettings with _$WoFormUiSettings {
   const factory WoFormUiSettings({
     @Default('') String titleText,
     @Default(WoFormTitlePosition.header) WoFormTitlePosition titlePosition,
+    String? subtitleText,
     @notSerializable HeaderBuilderDef? headerBuilder,
 
     /// If this is set and returns null, there won't be a quit button.

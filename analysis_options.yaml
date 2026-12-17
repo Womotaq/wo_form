@@ -1,5 +1,8 @@
 include: package:very_good_analysis/analysis_options.yaml
 
+formatter:
+  trailing_commas: preserve
+
 analyzer:
   exclude:
     - lib/firebase_options.dart
@@ -23,3 +26,5 @@ linter:
     comment_references: false
     prefer_asserts_with_message: false
     avoid_positional_boolean_parameters: false
+    # Impossible to follow with blocs : the parameter of their constructor is private
+    matching_super_parameters: false

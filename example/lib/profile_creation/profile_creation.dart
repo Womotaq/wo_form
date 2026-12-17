@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wo_form/wo_form.dart';
 import 'package:wo_form_example/utils/capitalized.dart';
 import 'package:wo_form_example/utils/discard_changes_dialog.dart';

@@ -1,3 +1,9 @@
+## 3.0.0
+
+- Breaking: Widgets, themes and localizations now come from the material_ui and cupertino_ui packages instead of flutter/material.dart and flutter/cupertino.dart. Apps must use material_ui too
+- Upgraded flutter_typeahead to 7, phone_form_field to 12 and popover to 0.5
+- Added WoFormUiSettings.subtitleText
+
 ## 2.1.0
 
 - Breaking: Replaced WoForm.hydratationId with WoForm.persistenceSettings (see PersistenceSettings)

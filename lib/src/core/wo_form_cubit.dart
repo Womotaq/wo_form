@@ -553,7 +553,7 @@ class WoFormValuesCubit extends Cubit<WoFormValues> {
         : await onStepSubmitting.call(context);
 
     if (!context.mounted) return false;
-    return executeAction(action, context);
+    return await executeAction(action, context);
   }
 
   /// Return true if [WoForm.onSubmitting] should be called afterward.

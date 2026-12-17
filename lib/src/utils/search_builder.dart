@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:diacritic/diacritic.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:wo_form/wo_form.dart';
 
@@ -29,7 +29,7 @@ class SearchBuilder<T> extends StatefulWidget {
          (data != null) || (loadData != null),
          "One of 'data' or 'loadData' must be specified.",
        ),
-       loadData = loadData ?? ((_) => Future.value(data));
+       loadData = loadData ?? ((_) => Future.syncValue(data ?? []));
 
   /// A function that calculates how well a piece of [data] matches the search.
   ///

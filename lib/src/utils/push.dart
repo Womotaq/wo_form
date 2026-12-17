@@ -4,9 +4,9 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover/popover.dart';
 import 'package:wo_form/src/utils/extensions.dart';
 import 'package:wo_form/wo_form.dart';
@@ -29,10 +29,7 @@ class Push {
     bool dismissible = false,
   }) => page(
     context: context,
-    child: Scaffold(
-      appBar: AppBar(),
-      body: child,
-    ),
+    child: Scaffold(appBar: AppBar(), body: child),
     layout: layout,
     dismissible: dismissible,
   );
@@ -45,10 +42,7 @@ class Push {
   }) => showDialog(
     context: context,
     barrierDismissible: dismissible,
-    builder: (context) => Dialog(
-      clipBehavior: Clip.hardEdge,
-      child: child,
-    ),
+    builder: (context) => Dialog(clipBehavior: Clip.hardEdge, child: child),
   );
 
   static Future<T?> modalBottomSheet<T extends Object?>({
@@ -118,7 +112,9 @@ class Push {
   }) => showPopover(
     context: context,
     barrierDismissible: dismissible,
-    backgroundColor: Theme.of(context).colorScheme.surfaceBright,
+    style: PopoverStyle(
+      backgroundColor: Theme.of(context).colorScheme.surfaceBright,
+    ),
     constraints: BoxConstraints(
       maxWidth: overlayMaxWidth,
       minWidth: layout.shrinks ? 0 : overlayMaxWidth,

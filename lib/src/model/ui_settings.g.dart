@@ -560,6 +560,7 @@ _WoFormUiSettings _$WoFormUiSettingsFromJson(Map<String, dynamic> json) =>
             json['titlePosition'],
           ) ??
           WoFormTitlePosition.header,
+      subtitleText: json['subtitleText'] as String?,
       multistepSettings: json['multistepSettings'] == null
           ? null
           : MultistepSettings.fromJson(
@@ -603,6 +604,7 @@ Map<String, dynamic> _$WoFormUiSettingsToJson(_WoFormUiSettings instance) =>
     <String, dynamic>{
       'titleText': instance.titleText,
       'titlePosition': _$WoFormTitlePositionEnumMap[instance.titlePosition]!,
+      'subtitleText': instance.subtitleText,
       'multistepSettings': instance.multistepSettings?.toJson(),
       'disableSubmitMode':
           _$DisableSubmitButtonEnumMap[instance.disableSubmitMode]!,

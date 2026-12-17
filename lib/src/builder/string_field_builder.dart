@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart' hide FocusManager;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart' hide FocusManager;
 import 'package:wo_form/src/utils/initial_value_keeper.dart';
 import 'package:wo_form/wo_form.dart';
 

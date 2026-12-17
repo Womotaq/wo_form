@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension PushPage on BuildContext {
   Future<T?> pushPage<T extends Object?>(Widget page) => Navigator.push(
