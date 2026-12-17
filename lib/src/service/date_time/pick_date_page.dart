@@ -563,7 +563,7 @@ Future<int?> _pickYear({
 }) async {
   const padding = 16.0;
 
-  return (displayMode == PickDatePresentationMode.dialog
+  return await (displayMode == PickDatePresentationMode.dialog
       ? Push.dialog
       : Push.modalBottomSheet)<int>(
     context: context,

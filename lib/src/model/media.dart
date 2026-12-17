@@ -98,7 +98,7 @@ sealed class Media with _$Media {
 
   Future<String?> get mimeType async => switch (this) {
     MediaFile(:final file) => file.mimeType,
-    MediaUrl(:final uri) => http.get(uri).then((response) {
+    MediaUrl(:final uri) => await http.get(uri).then((response) {
       if (response.statusCode != 200) return null;
       return response.headers['content-type'];
     }),

@@ -198,7 +198,7 @@ sealed class WoFormNode<T extends Object?> with _$WoFormNode<T> {
         final snapshot = values.get<AsyncSnapshot<T?>>('$parentPath/$id');
         if (snapshot == null) return;
 
-        return builder!(snapshot).export(
+        return await builder!(snapshot).export(
           into: into,
           values: values,
           parentPath: '$parentPath/$id',
@@ -272,7 +272,7 @@ sealed class WoFormNode<T extends Object?> with _$WoFormNode<T> {
         }
 
       case LockerNode(:final child):
-        return child.export(
+        return await child.export(
           into: into,
           values: values,
           parentPath: '$parentPath/$id',
