@@ -309,7 +309,7 @@ class _StringFieldState<T> extends State<StringField<T>> {
                 ? null
                 : (number) => widget.onValueChanged!(
                     '+${number.countryCode} '
-                    '${number.format(format: PhoneNumberFormat.national)}',
+                    '${number.format(format: PhoneNumberFormat.nsn)}',
                   ),
             onSubmitted:
                 (uiSettings?.submitFormOnFieldSubmitted ??
