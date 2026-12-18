@@ -121,7 +121,9 @@ class Push {
       maxHeight: overlayMaxHeight,
       minHeight: layout.shrinks ? 0 : overlayMaxHeight,
     ),
-    bodyBuilder: (_) => child,
+    // Since its version 0.5.0, popover doesn't wrap its body in a Material,
+    // which ListTile and InkWell need.
+    bodyBuilder: (_) => Material(type: MaterialType.transparency, child: child),
   );
 
   // The folowing fields are simply here to ensure

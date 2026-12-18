@@ -1,3 +1,7 @@
+## 3.0.1
+
+- Solved : Push.menu, the default menu of a SelectInput, threw "No Material widget found" since the upgrade of popover to 0.5
+
 ## 3.0.0
 
 - Breaking: Widgets, themes and localizations now come from the material_ui and cupertino_ui packages instead of flutter/material.dart and flutter/cupertino.dart. Apps must use material_ui too
